@@ -1,0 +1,20 @@
+{
+  "scanned": "2026-12-28",
+  "findings": {
+    "framework": "Laravel 11 Blade with Vite 5 and Tailwind 3.4 (composer.json, package.json)",
+    "fonts": "Poppins in the existing home and village templates; Poppins configured in Tailwind",
+    "palette": "Emerald and orange utility colors in the existing portal templates",
+    "motion": "Hover and transition utilities in the existing portal templates; no animation library",
+    "spacing": "Tailwind default spacing scale"
+  },
+  "preserve": [
+    "Village profile data and existing image assets",
+    "Village detail sections, routes, map links, and available contact links",
+    "Existing mobile navigation behavior and footer village links"
+  ],
+  "introduce": [
+    "Ink theme with a restrained paper, ink, and teal token palette",
+    "A village directory with clearer hierarchy and responsive row layout",
+    "Visible keyboard focus and reduced-motion-safe styling"
+  ]
+}

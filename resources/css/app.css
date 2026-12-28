@@ -1,0 +1,13 @@
+/* Hallmark · shape: Index-First · genre: editorial · theme: Ink (deal 1/3, seed public-information-portal-residents-563c·578ebd3a·2026-12-28·r0) · redesign: full
+ * hero: Banner (swapped from Poster for clear civic reading) · nav: slab · footer: letter close · imagery: village photos, muted · signature: village directory · ink: paper · job: visit · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: hierarchy, avoid repeating villages in the hero and directory; show one lead photo and list every village once. */
+@import url("./tokens.css");
+@import url("./base.css") layer(base);
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[x-cloak] {
+    display: none !important;
+}

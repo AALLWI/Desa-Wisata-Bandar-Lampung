@@ -1,0 +1,32 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "shape": "Index-First",
+  "theme": "Ink",
+  "axes": "editorial; visit; public-information portal",
+  "hero": "Banner lead with village photo and clear visitor action",
+  "nav": "slab navigation",
+  "footer": "letter close with village links",
+  "imagery": "muted local village photography",
+  "photos": [],
+  "entry": "Homepage village directory",
+  "fingerprint": "Index-First|Ink|Banner|slab|letter-close|village-directory",
+  "sections": [
+   "hero",
+   "village directory",
+   "village profile",
+   "advantages",
+   "history",
+   "tourism and products",
+   "location and contact",
+   "footer"
+  ],
+  "signature": "the village directory",
+  "waived": [
+   "Three static color checks waived for the neutral zero-chroma Ink palette"
+  ],
+  "prompt": "Redesign the site as a modern, comfortable public-service website for all audiences, with restrained effects.",
+  "date": "2026-12-28"
+ }
+]
