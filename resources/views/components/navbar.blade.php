@@ -23,4 +23,5 @@
         <a href="{{ route('home') }}" class="flex min-h-11 items-center px-3" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
         <a href="{{ route('home') }}#daftar-desa" class="mt-1 flex min-h-11 items-center px-3">Jelajahi desa</a>
     </div>
+    <div class="tapis-ribbon" aria-hidden="true"></div>
 </nav>

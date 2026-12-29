@@ -24,7 +24,9 @@ class DesaPagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Jelajah desa wisata Bandar Lampung');
+            ->assertSee('Jelajah desa wisata Bandar Lampung')
+            ->assertSee('Daftar desa wisata')
+            ->assertSee(asset('img/desa/negeri-olok-gading/rumah-adat.webp'), false);
 
         foreach (config('desa') as $desa) {
             foreach ($desa['gallery_images'] as $photo) {
@@ -68,8 +70,48 @@ class DesaPagesTest extends TestCase
                 ->assertOk()
                 ->assertSee('Keunggulan')
                 ->assertSee('Sejarah dan cerita')
-                ->assertSee('Wisata dan produk')
-                ->assertSee('Lokasi dan kontak');
+                ->assertSee('Budaya, wisata, dan produk lokal')
+                ->assertSee('Lokasi dan kontak')
+                ->assertSee('Peta lokasi')
+                ->assertDontSee('Sumber dan izin foto')
+                ->assertDontSee('Informasi kunjungan')
+                ->assertDontSee('Tempat wisata dan kegiatan');
+        }
+    }
+
+    public function test_village_pages_keep_local_tourism_details_without_product_prices(): void
+    {
+        $this->get('/desa/sumberagung')
+            ->assertOk()
+            ->assertSee('Paket agroforestry kopi')
+            ->assertSee('0895 6098 38717')
+            ->assertDontSee('Penjual/pengelola:')
+            ->assertDontSee('Harga:')
+            ->assertDontSee('Rp85.000')
+            ->assertDontSee('Rp15.000');
+
+        $this->get('/desa/lengkung-langit')
+            ->assertOk()
+            ->assertSee('Foodcourt & kuliner lokal')
+            ->assertDontSee('Rp10.000');
+
+        $this->get('/desa/negeri-olok-gading')
+            ->assertOk()
+            ->assertSee('telah berdiri sejak 1638')
+            ->assertDontSee('Eka Febriani / Lampung Geh')
+            ->assertDontSee('Sumber asli, pemilik/fotografer, dan izin penggunaan foto lokal di proyek ini belum tercatat.');
+    }
+
+    public function test_village_pages_do_not_link_to_external_websites(): void
+    {
+        foreach (array_keys(config('desa')) as $slug) {
+            $this->get("/desa/{$slug}")
+                ->assertOk()
+                ->assertDontSee('target="_blank"')
+                ->assertDontSee('Buka peta')
+                ->assertDontSee('Lihat sumber produk')
+                ->assertSee('https://www.google.com/maps?q=', false)
+                ->assertSee('output=embed', false);
         }
     }
 

@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $desa['summary'] }}">
     <title>{{ $desa['name'] }} | Jelajah Desa</title>
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@
                     </div>
                     @if ($desa['hero_image'])
                         <figure class="media-frame hero-frame">
-                            <img src="{{ asset($desa['hero_image']) }}" alt="Pemandangan {{ $desa['name'] }}" width="1200" height="900" fetchpriority="high">
+                            <img src="{{ asset($desa['hero_image']) }}" alt="{{ $desa['gallery_images'][0]['alt'] ?? 'Pemandangan ' . $desa['name'] }}" width="1200" height="900" fetchpriority="high">
                         </figure>
                     @endif
                 </div>
@@ -98,13 +98,13 @@
         <section id="produk" class="border-y border-rule bg-paper-2 py-12 sm:py-16 lg:py-20">
             <div class="site-container">
                 <div class="max-w-2xl">
-                    <h2>Wisata dan produk</h2>
-                    <p class="mt-4 leading-7 text-ink-2">Kegiatan wisata, produk, dan pengalaman yang ditawarkan oleh desa.</p>
+                    <h2>Budaya, wisata, dan produk lokal</h2>
+                    <p class="mt-4 leading-7 text-ink-2">Kenali pengalaman dan karya yang memang ditawarkan oleh masyarakat setempat.</p>
                 </div>
                 @if (count($desa['products']))
                     <div id="potensi" class="mt-8 grid min-w-0 gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
                         @foreach ($desa['products'] as $product)
-                            <article class="min-w-0 border-t border-ink pt-5">
+                            <article class="product-card min-w-0 pt-5" data-reveal>
                                 @if ($product['image'])
                                     <figure class="product-image">
                                         <img src="{{ asset($product['image']) }}" alt="" width="1200" height="900" loading="lazy">
@@ -138,15 +138,28 @@
                         @if ($desa['email'])
                             <p><span class="font-semibold text-ink">Email:</span> <a href="mailto:{{ $desa['email'] }}" class="site-link">{{ $desa['email'] }}</a></p>
                         @endif
-                        <a href="{{ $desa['map_url'] }}" target="_blank" rel="noopener noreferrer" class="primary-link">Buka peta</a>
+                        @if ($desa['contact_note'])
+                            <p class="text-sm leading-6 text-muted">{{ $desa['contact_note'] }}</p>
+                        @endif
                         @if (!$desa['address'] && !$desa['phone'] && !$desa['email'])
                             <p class="text-sm leading-6 text-muted">Alamat dan kontak pengelola belum tersedia.</p>
                         @endif
                     </div>
                     <div class="border-t border-rule pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                         <p class="text-xl font-semibold leading-7 text-ink">{{ $desa['location'] }}</p>
-                        <p class="mt-3 leading-7 text-ink-2">Gunakan tautan peta untuk melihat lokasi dan petunjuk perjalanan.</p>
+                        <p class="mt-3 leading-7 text-ink-2">Alamat dan petunjuk akses tersedia di halaman ini.</p>
+                        <p class="mt-3 leading-7 text-ink-2">{{ $desa['route_details'] }}</p>
                     </div>
+                </div>
+                <div class="mt-8 overflow-hidden rounded-2xl border border-rule bg-paper">
+                    <iframe
+                        class="h-[360px] w-full border-0 sm:h-[440px]"
+                        src="https://www.google.com/maps?q={{ urlencode($desa['map_query']) }}&amp;output=embed"
+                        title="Peta lokasi {{ $desa['name'] }}"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+                    </iframe>
                 </div>
             </div>
         </section>
