@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="{{ $desa['summary'] }}">
-    <title>{{ $desa['name'] }} | Jelajah Desa</title>
+    <title>{{ $desa['name'] }} | Destinasi Wisata Bandar Lampung</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
     <main id="main-content" class="main-content">
         <section class="py-10 sm:py-12 lg:py-16">
             <div class="site-container">
-                <a href="{{ route('home') }}" class="site-link inline-flex min-h-11 items-center">Kembali ke daftar desa</a>
+                <a href="{{ route('home') }}" class="site-link inline-flex min-h-11 items-center">Kembali ke daftar destinasi</a>
                 <div class="mt-6 grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16">
                     <div class="max-w-2xl">
                         <h1 class="display-s">{{ $desa['name'] }}</h1>
@@ -142,7 +142,7 @@
                             <p class="text-sm leading-6 text-muted">{{ $desa['contact_note'] }}</p>
                         @endif
                         @if (!$desa['address'] && !$desa['phone'] && !$desa['email'])
-                            <p class="text-sm leading-6 text-muted">Alamat dan kontak pengelola belum tersedia.</p>
+                            <p class="text-sm leading-6 text-muted">Perkiraan alamat dapat dicari melalui nama destinasi pada peta; rincian akses dapat berubah.</p>
                         @endif
                     </div>
                     <div class="border-t border-rule pt-5 md:border-l md:border-t-0 md:pl-8 md:pt-0">
@@ -151,6 +151,40 @@
                         <p class="mt-3 leading-7 text-ink-2">{{ $desa['route_details'] }}</p>
                     </div>
                 </div>
+                @if ($desa['visitor_info']['facilities'] || $desa['visitor_info']['opening_hours'] || $desa['visitor_info']['ticket'] || $desa['visitor_info']['parking'])
+                    <div class="mt-8 border-t border-rule pt-6">
+                        <h3>Fasilitas dan akses kunjungan</h3>
+                        <dl class="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+                            @if ($desa['visitor_info']['opening_hours'])
+                                <div>
+                                    <dt class="font-semibold text-ink">Jam kunjungan</dt>
+                                    <dd class="mt-2 leading-7 text-ink-2">{{ $desa['visitor_info']['opening_hours'] }}</dd>
+                                </div>
+                            @endif
+                            @if ($desa['visitor_info']['parking'])
+                                <div>
+                                    <dt class="font-semibold text-ink">Parkir</dt>
+                                    <dd class="mt-2 leading-7 text-ink-2">{{ $desa['visitor_info']['parking'] }}</dd>
+                                </div>
+                            @endif
+                            @if ($desa['visitor_info']['facilities'])
+                                <div class="sm:col-span-2 lg:col-span-1">
+                                    <dt class="font-semibold text-ink">Fasilitas</dt>
+                                    <dd class="mt-2">
+                                        <ul class="grid gap-2 leading-7 text-ink-2">
+                                            @foreach ($desa['visitor_info']['facilities'] as $facility)
+                                                <li class="border-b border-rule pb-2">{{ $facility }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </dd>
+                                </div>
+                            @endif
+                        </dl>
+                        @if ($desa['visitor_info']['notice'])
+                            <p class="mt-5 text-sm leading-6 text-muted">{{ $desa['visitor_info']['notice'] }}</p>
+                        @endif
+                    </div>
+                @endif
                 <div class="mt-8 overflow-hidden rounded-2xl border border-rule bg-paper">
                     <iframe
                         class="h-[360px] w-full border-0 sm:h-[440px]"

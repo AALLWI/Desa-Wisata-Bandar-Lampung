@@ -1,14 +1,14 @@
 <div align="center">
   <img src="public/img/identitas/logo-kota-bandar-lampung-transparan.webp" alt="Lambang Kota Bandar Lampung" width="112">
-  <h1>Jelajah Desa Wisata Bandar Lampung</h1>
-  <p>Kenali cerita, budaya, dan pengalaman wisata dari desa-desa di Bandar Lampung.</p>
+  <h1>Destinasi Wisata di Daerah Bandar Lampung</h1>
+  <p>Portal informasi untuk menjelajahi destinasi wisata, budaya, alam, dan hiburan di Kota Bandar Lampung.</p>
 </div>
 
 ## Tentang proyek
 
-**Jelajah Desa** adalah website informasi pariwisata yang membantu pengunjung mengenal tiga destinasi di Bandar Lampung: Sumberagung, Lengkung Langit, dan Negeri Olok Gading. Beranda menjadi pintu masuk ke setiap destinasi; halaman desa menyajikan profil dan informasi lokal dalam satu tampilan yang mudah dijelajahi.
+**Jelajah Wisata** adalah website informasi pariwisata yang menampilkan 48 destinasi di Kota Bandar Lampung. Beranda menampilkan pilihan destinasi unggulan dan katalog lengkap, sedangkan halaman destinasi menyajikan deskripsi, galeri, fasilitas, alamat, rute perkiraan, dan peta lokasi dalam struktur yang konsisten.
 
-Website ini menonjolkan identitas Lampung melalui aksen motif Tapis dan palet merah, emas, serta warna gelap, tanpa mengubah susunan utama halaman.
+Website menonjolkan identitas Lampung melalui aksen motif Tapis serta palet merah, emas, dan warna gelap. Data katalog dan fasilitas bersumber dari situs terbuka, terutama portal Dinas Pariwisata Kota Bandar Lampung dan sumber pendukung yang relevan.
 
 ## Jelajahi destinasi
 
@@ -20,42 +20,53 @@ Website ini menonjolkan identitas Lampung melalui aksen motif Tapis dan palet me
 
 | Destinasi | Hal yang dapat dikenal |
 | --- | --- |
-| **Sumberagung** | Alam kaki Gunung Betung, kebun kopi, gula aren, trekking, dan Camp Sonok. |
-| **Lengkung Langit** | Panorama perbukitan dan kota, spot foto, serta area kuliner. |
+| **Sumberagung** | Ekowisata kaki Gunung Betung, kebun kopi, gula aren, jungle trekking, dan Camp Sonok. |
+| **Lengkung Langit** | Panorama perbukitan dan kota, spot foto, area taman, serta kuliner. |
 | **Negeri Olok Gading** | Sejarah kampung tua dan warisan budaya Lamban Dalom. |
+| **Destinasi Alam** | TAHURA, pantai, gunung, bukit, air terjun, taman, dan kawasan edukasi. |
+| **Destinasi Buatan** | Museum, taman kota, masjid, bundaran, wahana, dan kawasan rekreasi. |
+| **Destinasi Hiburan** | Taman rekreasi, spot panorama, wisata keluarga, dan ruang publik wisata. |
 
 ## Isi dan fitur
 
-- Katalog beranda dengan kartu foto desa yang dapat dipilih.
-- Halaman khusus untuk setiap desa dengan profil, keunggulan, sejarah, serta budaya dan produk lokal.
-- Alamat, petunjuk akses, kontak yang tersedia, dan pratinjau peta Google Maps di halaman.
-- Informasi yang belum terverifikasi tidak ditampilkan sebagai fakta.
-- Tata letak responsif, animasi ringan, dan dukungan pengurangan animasi perangkat.
+- Katalog beranda dengan showcase foto, daftar destinasi lengkap, dan galeri gambar.
+- 48 destinasi yang dikelompokkan sebagai wisata alam, buatan, dan hiburan.
+- Halaman detail untuk setiap destinasi dengan deskripsi, galeri, keunggulan, produk atau pengalaman, alamat perkiraan, rute, dan pratinjau Google Maps.
+- Informasi fasilitas, jam kunjungan perkiraan, parkir, dan tarif perkiraan yang dapat berubah.
+- Data yang belum tersedia ditulis sebagai perkiraan atau estimasi, bukan sebagai fakta pasti.
+- Tautan eksternal tidak dibuka langsung dari halaman detail, sesuai pola navigasi proyek.
+- Tata letak responsif untuk desktop dan perangkat mobile.
+- Animasi ringan dengan dukungan pengurangan animasi perangkat.
 
 ## Teknologi
 
-- **Laravel 11** dan PHP 8.2+
-- **Blade** untuk halaman dan komponen
-- **Vite**, Tailwind CSS, dan JavaScript untuk aset frontend
+- Laravel 11 dan PHP 8.2+
+- Blade untuk halaman dan komponen
+- Vite, Tailwind CSS, dan JavaScript untuk aset frontend
+- Tidak menggunakan database atau panel admin
 
-Konten desa disimpan sebagai berkas PHP. Website ini tidak menggunakan database atau panel admin untuk mengelola informasi desa.
+Konten destinasi disimpan sebagai berkas PHP. Informasi dapat diperbarui tanpa migration atau proses panel admin.
 
 ## Struktur konten
 
-- `resources/data/desa/` — data untuk setiap desa.
-- `config/desa.php` — daftar dan slug desa yang ditampilkan.
-- `resources/views/home.blade.php` — katalog beranda.
+- `resources/data/desa/destinasi.php` — data utama destinasi portal Dinas Pariwisata.
+- `resources/data/desa/` — data tiga profil wisata desa beserta destinasi tambahan.
+- `config/desa.php` — daftar dan slug semua destinasi yang ditampilkan.
+- `resources/views/home.blade.php` — showcase dan katalog beranda.
 - `resources/views/desa/show.blade.php` — template bersama halaman detail.
-- `public/img/desa/` — foto dan aset lokal tiap desa.
+- `public/img/desa/` — foto profil tiga wisata desa.
+- `public/img/destinasi/` — foto dan galeri destinasi.
+- `tests/Feature/DesaPagesTest.php` — pengujian katalog, galeri, halaman, dan rute.
 
-Untuk memperbarui informasi desa, edit berkas yang sesuai di `resources/data/desa/`. Untuk menambah desa, tambahkan data dan daftarkan slug-nya di `config/desa.php`.
+Untuk memperbarui informasi destinasi, edit berkas yang sesuai di `resources/data/desa/`. Untuk menambah destinasi baru, buat data lengkap dengan slug, galeri, fasilitas, lokasi, sumber, dan alur peta lalu daftarkan di `config/desa.php`.
 
 ## Halaman website
 
-- `/` — katalog desa wisata.
-- `/desa/sumberagung` — Desa Wisata Sumberagung.
-- `/desa/lengkung-langit` — Desa Wisata Lengkung Langit.
-- `/desa/negeri-olok-gading` — Desa Wisata Negeri Olok Gading.
+- `/` — halaman utama dan katalog destinasi.
+- `/desa/{slug}` — halaman detail destinasi.
+- `/desa/sumberagung` — profil Desa Wisata Sumberagung.
+- `/desa/lengkung-langit` — profil Lengkung Langit.
+- `/desa/negeri-olok-gading` — profil Negeri Olok Gading.
 
 ## Pengujian dan build
 
@@ -63,6 +74,8 @@ Untuk memperbarui informasi desa, edit berkas yang sesuai di `resources/data/des
 php artisan test
 npm run build
 ```
+
+Pengujian fitur utama meliputi jumlah katalog, keberadaan foto, halaman seluruh destinasi, struktur informasi, dan penanganan slug yang tidak ditemukan.
 
 ## Instalasi dan menjalankan secara lokal
 

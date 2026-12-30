@@ -9,9 +9,15 @@ Route::get('/', function () {
 Route::get('/desa/{slug}', function (string $slug) {
     $desaList = config('desa', []);
 
-    abort_unless(array_key_exists($slug, $desaList) && view()->exists("desa.{$slug}"), 404);
+    abort_unless(array_key_exists($slug, $desaList), 404);
 
-    return view("desa.{$slug}");
+    $desa = $desaList[$slug];
+
+    if (view()->exists("desa.{$slug}")) {
+        return view("desa.{$slug}");
+    }
+
+    return view('desa.show', compact('desa'));
 })->name('desa.show');
 
 Route::redirect('/profil_lengkap_desa', '/desa/sumberagung');

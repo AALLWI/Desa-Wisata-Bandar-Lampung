@@ -55,10 +55,9 @@ button, input, select, textarea { font: inherit; }
 [data-reveal].reveal-pending { opacity: 0; transform: translateY(22px); transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
 [data-reveal].reveal-pending.is-visible { opacity: 1; transform: translateY(0); }
 .hero-kicker { color: var(--color-tapis-red); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.home-showcase { display: flex; min-width: 0; height: 440px; gap: var(--space-sm); }
-.home-showcase__card { position: relative; flex: 1 1 0; min-width: 0; overflow: clip; isolation: isolate; border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-paper); text-decoration: none; transition: flex-grow 520ms var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) ease; }
-.home-showcase__card.is-active { flex-grow: 1; }
-.home-showcase:hover .home-showcase__card.is-active, .home-showcase:focus-within .home-showcase__card.is-active { flex-grow: 2; box-shadow: var(--shadow-card); }
+.home-showcase { display: grid; min-width: 0; height: 440px; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
+.home-showcase__card { position: relative; min-width: 0; overflow: clip; isolation: isolate; border-radius: var(--radius-card); background: var(--color-paper-3); color: var(--color-paper); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) ease; }
+.home-showcase__card.is-active { box-shadow: var(--shadow-card); }
 .home-showcase__card:hover, .home-showcase__card:focus-visible { transform: translateY(-4px); }
 .home-showcase__card:focus-visible { outline-color: var(--color-tapis-gold); }
 .home-showcase__card::after { position: absolute; z-index: 0; background: linear-gradient(180deg, transparent 42%, oklch(12% 0 0 / 0.08) 58%, oklch(12% 0 0 / 0.88) 100%); content: ""; inset: 0; }
@@ -70,8 +69,8 @@ button, input, select, textarea { font: inherit; }
 .product-card { border-top: 2px solid var(--color-tapis-gold); }
 .photo-source-note { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.6; }
 @media (max-width: 40rem) {
-  .home-showcase { height: 420px; flex-direction: column; }
-  .home-showcase:hover .home-showcase__card.is-active, .home-showcase:focus-within .home-showcase__card.is-active { flex-grow: 1.8; }
+  .home-showcase { height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-showcase__card { min-height: 220px; }
   .home-showcase__caption { padding: 16px 10px; }
   .home-showcase__title { font-size: var(--text-sm); }
 }

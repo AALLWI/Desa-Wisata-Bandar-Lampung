@@ -8,7 +8,7 @@ class DesaPagesTest extends TestCase
 {
     public function test_catalog_lists_all_configured_villages(): void
     {
-        $this->assertCount(3, config('desa'));
+        $this->assertGreaterThanOrEqual(48, config('desa'));
 
         $response = $this->get('/');
 
@@ -24,8 +24,8 @@ class DesaPagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('Jelajah desa wisata Bandar Lampung')
-            ->assertSee('Daftar desa wisata')
+            ->assertSee('Destinasi wisata di daerah Bandar Lampung')
+            ->assertSee('Daftar destinasi wisata')
             ->assertSee(asset('img/desa/negeri-olok-gading/rumah-adat.webp'), false);
 
         foreach (config('desa') as $desa) {
@@ -64,8 +64,6 @@ class DesaPagesTest extends TestCase
     public function test_each_village_has_the_shared_information_sections(): void
     {
         foreach (array_keys(config('desa')) as $slug) {
-            $this->assertTrue(view()->exists("desa.{$slug}"));
-
             $this->get("/desa/{$slug}")
                 ->assertOk()
                 ->assertSee('Keunggulan')
@@ -94,6 +92,12 @@ class DesaPagesTest extends TestCase
             ->assertOk()
             ->assertSee('Foodcourt & kuliner lokal')
             ->assertDontSee('Rp10.000');
+
+        $this->get('/desa/263-tahura-wan-abdul-racman')
+            ->assertOk()
+            ->assertSee('Fasilitas dan akses kunjungan')
+            ->assertSee('Area parkir')
+            ->assertSee('Toilet');
 
         $this->get('/desa/negeri-olok-gading')
             ->assertOk()

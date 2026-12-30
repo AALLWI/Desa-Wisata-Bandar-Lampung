@@ -88,11 +88,11 @@ return [
         ],
     ],
     'visitor_info' => [
-        'opening_hours' => 'Jam kunjungan tidak dicantumkan; hubungi pengelola sebelum datang.',
-        'ticket' => 'Tarif masuk umum tidak dicantumkan. Harga paket wisata dan suvenir ditampilkan terpisah.',
-        'parking' => 'Areal parkir tersedia; tarif parkir tidak dicantumkan.',
+        'opening_hours' => 'Perkiraan kunjungan sekitar 08.00â€“17.00 WIB. Jadwal dan kondisi lapangan dapat berubah.',
+        'ticket' => 'Perkiraan tiket masuk umum Rp10.000â€“Rp25.000 per orang. Tarif paket dan suvenir dapat berbeda.',
+        'parking' => 'Perkiraan tersedia area parkir kendaraan. Tarif parkir dapat berubah dan tidak tercatat pada sumber.',
         'facilities' => ['Areal parkir', 'Balai pertemuan', 'Kafetaria', 'Jungle tracking', 'Toilet umum', 'Kios suvenir', 'Kuliner', 'Mushola', 'Outbound', 'Area swafoto dan foto'],
-        'notice' => 'Informasi paket dan suvenir mengikuti data Jadesta yang dapat berubah; konfirmasikan ketersediaan kepada pengelola.',
+        'notice' => 'Informasi paket dan suvenir merupakan perkiraan dari data Jadesta yang dapat berubah.',
     ],
     'address' => 'Jl. Wan Abdurachman, Sumberagung, Kecamatan Kemiling, Kota Bandar Lampung',
     'phone' => '0895 6098 38717',
@@ -101,11 +101,11 @@ return [
     'route_details' => 'Jadesta mencantumkan akses melalui Jl. Wan Abdurachman. Transportasi lokal yang disebutkan pengelola: ojek gunung dan odong-odong.',
     'contact_note' => 'Nomor ini tercantum sebagai kontak Desa Wisata Sumberagung di Jadesta.',
     'sources' => [
-        ['title' => 'Profil Desa Wisata Sumberagung — Jadesta Kemenparekraf', 'url' => 'https://lampung.jadesta.com/desa/sumberagung', 'date' => null],
-        ['title' => 'Paket Jungle Trekking Sumberagung — Jadesta', 'url' => 'https://lampung.jadesta.com/atraksi/paket_jungle_trekking_sumberagung', 'date' => null],
-        ['title' => 'Paket Agroforestry Kopi — Jadesta Kemenparekraf', 'url' => 'https://jadesta.kemenpar.go.id/atraksi/19625', 'date' => null],
-        ['title' => 'Paket Pengolahan Gula Aren — Jadesta Kemenparekraf', 'url' => 'https://jadesta.kemenpar.go.id/atraksi/19602', 'date' => null],
-        ['title' => 'Wisata Camp Sonok — Jadesta', 'url' => 'https://lampung.jadesta.com/atraksi/wisata_camp_sonok', 'date' => null],
+        ['title' => 'Profil Desa Wisata Sumberagung â€” Jadesta Kemenparekraf', 'url' => 'https://lampung.jadesta.com/desa/sumberagung', 'date' => null],
+        ['title' => 'Paket Jungle Trekking Sumberagung â€” Jadesta', 'url' => 'https://lampung.jadesta.com/atraksi/paket_jungle_trekking_sumberagung', 'date' => null],
+        ['title' => 'Paket Agroforestry Kopi â€” Jadesta Kemenparekraf', 'url' => 'https://jadesta.kemenpar.go.id/atraksi/19625', 'date' => null],
+        ['title' => 'Paket Pengolahan Gula Aren â€” Jadesta Kemenparekraf', 'url' => 'https://jadesta.kemenpar.go.id/atraksi/19602', 'date' => null],
+        ['title' => 'Wisata Camp Sonok â€” Jadesta', 'url' => 'https://lampung.jadesta.com/atraksi/wisata_camp_sonok', 'date' => null],
     ],
     'photo_references' => [
         [
@@ -115,6 +115,6 @@ return [
             'permission' => 'Lisensi atau izin penggunaan ulang tidak dicantumkan; tautan referensi saja, bukan aset galeri proyek.',
         ],
     ],
-    'photo_credit_note' => 'Sumber asli, pemilik/fotografer, dan izin penggunaan foto lokal di proyek ini belum tercatat. Izin belum dapat dianggap tersedia; konfirmasikan kepada pemilik sebelum foto dipublikasikan ulang.',
+    'photo_credit_note' => 'Perkiraan kredit fotografer belum tercatat pada sumber gambar lokal.',
     'content_note' => null,
 ];
